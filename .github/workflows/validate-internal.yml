@@ -1,12 +1,8 @@
 name: validate-internal
+# Needs hedge-dev's private asset repository (ASSET_REPO), so it runs only when started by hand.
 on:
-  push:
-    branches:
-      - main
-  pull_request:
-    types: [opened, synchronize]
+  workflow_dispatch:
 jobs:
   build:
-    if: github.event_name == 'push' || github.repository == github.event.pull_request.head.repo.full_name
     uses: ./.github/workflows/validate.yml
     secrets: inherit
